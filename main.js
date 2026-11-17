@@ -1,55 +1,52 @@
-console.log('#21. JavaScript homework: читацький клуб')
+console.log('#5. JavaScript homework example file')
 
-const memberObj = {
-  name: 'Olena',
-  yearOfBirth: 1998,
-  city: 'Львів',
-  booksPerMonth: 3,
-  favoriteGenre: 'фентезі',
+const counter = (function () {
+  let count = 0
+
+  return function (n) {
+    if (n !== undefined) {
+      count = n
+    }
+    return count++
+  }
+})()
+
+const counterFactory = (function () {
+  let count = 0
+
+  return {
+    value(n) {
+      if (n !== undefined) {
+        count = n
+      }
+      return count
+    },
+    increment() {
+      count++
+    },
+    decrement() {
+      count--
+    },
+  }
+})()
+
+const myPrint = (a, b, res) => `${a}^${b}=${res}`
+
+const myPow = (a, b, callback) => {
+  const pow = (base, exp) => {
+    if (exp < 0) return 1 / pow(base, -exp)
+    if (exp === 0) return 1
+    return base * pow(base, exp - 1)
+  }
+
+  return callback(a, b, pow(a, b))
 }
 
-/*
- * Завдання 1. Функція, параметри за замовчуванням, перевірка на undefined
- */
-function memberCard(name, yearOfBirth, favoriteGenre, city = 'Київ') {
-  const parts = []
+const myMax = (arr) => Math.max.apply(null, arr)
 
-  if (typeof name !== 'undefined') {
-    parts.push(`My name is ${name}.`)
-  }
+const myMul = (a, b) => a * b
 
-  if (typeof yearOfBirth !== 'undefined') {
-    const age = new Date().getFullYear() - yearOfBirth
-    parts.push(`I am ${age} years old.`)
-  }
+const myDouble = myMul.bind(null, 2)
+const myTriple = myMul.bind(null, 3)
 
-  if (typeof favoriteGenre !== 'undefined') {
-    parts.push(`I read ${favoriteGenre}.`)
-  }
-
-  parts.push(`I live in ${city}.`)
-
-  return parts.join(' ')
-}
-
-// з усіма чотирма аргументами
-console.log(memberCard('Olena', 1998, 'фентезі', 'Львів'))
-// без міста
-console.log(memberCard('Olena', 1998, 'фентезі'))
-// без жанру, але з містом
-console.log(memberCard('Olena', 1998, undefined, 'Львів'))
-
-/*
- * Завдання 2. Функція і цикл for ... in
- */
-function describeMember(obj) {
-  let result = ''
-
-  for (const key in obj) {
-    result += `${key}: ${obj[key]}; `
-  }
-
-  return result.trim()
-}
-
-console.log(describeMember(memberObj))
+export { counter, counterFactory, myPow, myMax, myMul, myDouble, myTriple }
