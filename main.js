@@ -49,4 +49,4 @@ const myMul = (a, b) => a * b
 const myDouble = myMul.bind(null, 2)
 const myTriple = myMul.bind(null, 3)
 
-export { counter, counterFactory, myPow, myMax, myMul, myDouble, myTriple }
+export { counter, counterFactory, myPrint, myPow, myMax, myMul, myDouble, myTriple }
