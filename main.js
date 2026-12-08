@@ -1,52 +1,42 @@
-console.log('#5. JavaScript homework example file')
+console.log('#6. JavaScript homework example file')
 
-const counter = (function () {
-  let count = 0
+class CalorieCalculator {
+  constructor() {
+    this.products = new Map()
+  }
 
-  return function (n) {
-    if (n !== undefined) {
-      count = n
+  addProduct(productName, calories) {
+    this.products.set(productName, calories)
+  }
+
+  getProductCalories(productName) {
+    if (!this.products.has(productName)) {
+      return 'Product not found'
     }
-    return count++
-  }
-})()
-
-const counterFactory = (function () {
-  let count = 0
-
-  return {
-    value(n) {
-      if (n !== undefined) {
-        count = n
-      }
-      return count
-    },
-    increment() {
-      count++
-    },
-    decrement() {
-      count--
-    },
-  }
-})()
-
-const myPrint = (a, b, res) => `${a}^${b}=${res}`
-
-const myPow = (a, b, callback) => {
-  const pow = (base, exp) => {
-    if (exp < 0) return 1 / pow(base, -exp)
-    if (exp === 0) return 1
-    return base * pow(base, exp - 1)
+    return this.products.get(productName)
   }
 
-  return callback(a, b, pow(a, b))
+  removeProduct(productName) {
+    this.products.delete(productName)
+  }
 }
 
-const myMax = (arr) => Math.max.apply(null, arr)
+class UniqueUsernames {
+  constructor() {
+    this.usernames = new Set()
+  }
 
-const myMul = (a, b) => a * b
+  addUser(username) {
+    this.usernames.add(username)
+  }
 
-const myDouble = myMul.bind(null, 2)
-const myTriple = myMul.bind(null, 3)
+  exists(username) {
+    return this.usernames.has(username)
+  }
 
-export { counter, counterFactory, myPrint, myPow, myMax, myMul, myDouble, myTriple }
+  count() {
+    return this.usernames.size
+  }
+}
+
+export { CalorieCalculator, UniqueUsernames }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JavaScript homework #22/title>
+    <title>JavaScript homework</title>
     <style>
       body {
         font-family: system-ui, sans-serif;
@@ -20,19 +20,11 @@
     </style>
   </head>
   <body>
-    <h1>JavaScript homework #5</h1>
+    <h1>JavaScript homework</h1>
     <pre id="output"></pre>
 
     <script type="module">
-      import {
-        counter,
-        counterFactory,
-        myPrint,
-        myPow,
-        myMax,
-        myDouble,
-        myTriple,
-      } from './Main.js'
+      import { CalorieCalculator, UniqueUsernames } from './main.js'
 
       const lines = []
       const log = (label, value) => {
@@ -40,33 +32,24 @@
         console.log(label, value)
       }
 
-      log('counter()', counter())
-      log('counter()', counter())
-      log('counter(100)', counter(100))
-      log('counter()', counter())
-      log('counter(500)', counter(500))
-      log('counter()', counter())
+      const calorieCalculator = new CalorieCalculator()
+      calorieCalculator.addProduct('Apple', 52)
+      calorieCalculator.addProduct('Banana', 89)
 
-      log('counterFactory.value()', counterFactory.value())
-      counterFactory.increment()
-      counterFactory.increment()
-      counterFactory.increment()
-      log('after 3x increment', counterFactory.value())
-      counterFactory.decrement()
-      log('after decrement', counterFactory.value())
-      log('counterFactory.value(100)', counterFactory.value(100))
+      log("getProductCalories('Apple')", calorieCalculator.getProductCalories('Apple'))
+      log("getProductCalories('Banana')", calorieCalculator.getProductCalories('Banana'))
 
-      log('myPow(3, 4)', myPow(3, 4, myPrint))
-      log('myPow(2, 3)', myPow(2, 3, myPrint))
-      log('myPow(2, 0)', myPow(2, 0, myPrint))
-      log('myPow(2, -2)', myPow(2, -2, myPrint))
+      calorieCalculator.removeProduct('Apple')
+      log("getProductCalories('Apple') after remove", calorieCalculator.getProductCalories('Apple'))
 
-      log('myMax', myMax([12, 23, 100, 34, 56, 9, 233]))
+      const uniqueUsernames = new UniqueUsernames()
+      uniqueUsernames.addUser('john_doe')
+      uniqueUsernames.addUser('jane_doe')
+      uniqueUsernames.addUser('john_doe')
 
-      log('myDouble(3)', myDouble(3))
-      log('myDouble(5)', myDouble(5))
-      log('myTriple(3)', myTriple(3))
-      log('myTriple(5)', myTriple(5))
+      log("exists('john_doe')", uniqueUsernames.exists('john_doe'))
+      log("exists('nobody')", uniqueUsernames.exists('nobody'))
+      log('count()', uniqueUsernames.count())
 
       document.getElementById('output').textContent = lines.join('\n')
     </script>
