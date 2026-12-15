@@ -24,32 +24,36 @@
     <pre id="output"></pre>
 
     <script type="module">
-      import { CalorieCalculator, UniqueUsernames } from './main.js'
+      import {
+        sumArray,
+        doubleArrayElements,
+        SkillsManager,
+        DateCalculator,
+      } from './main.js'
 
       const lines = []
       const log = (label, value) => {
-        lines.push(`${label} -> ${value}`)
+        const text = Array.isArray(value) ? JSON.stringify(value) : value
+        lines.push(`${label} -> ${text}`)
         console.log(label, value)
       }
 
-      const calorieCalculator = new CalorieCalculator()
-      calorieCalculator.addProduct('Apple', 52)
-      calorieCalculator.addProduct('Banana', 89)
+      const exampleArray = [1, 2, 3, 4, 5]
+      log('sumArray', sumArray(exampleArray))
+      log('doubleArrayElements', doubleArrayElements(exampleArray))
 
-      log("getProductCalories('Apple')", calorieCalculator.getProductCalories('Apple'))
-      log("getProductCalories('Banana')", calorieCalculator.getProductCalories('Banana'))
+      const skillsManager = new SkillsManager()
+      log("addSkill('JavaScript')", skillsManager.addSkill('JavaScript'))
+      log("addSkill('CSS')", skillsManager.addSkill('CSS'))
+      log("addSkill('C')", skillsManager.addSkill('C'))
+      log('addSkill(42)', skillsManager.addSkill(42))
+      log('getAllSkills', skillsManager.getAllSkills())
 
-      calorieCalculator.removeProduct('Apple')
-      log("getProductCalories('Apple') after remove", calorieCalculator.getProductCalories('Apple'))
-
-      const uniqueUsernames = new UniqueUsernames()
-      uniqueUsernames.addUser('john_doe')
-      uniqueUsernames.addUser('jane_doe')
-      uniqueUsernames.addUser('john_doe')
-
-      log("exists('john_doe')", uniqueUsernames.exists('john_doe'))
-      log("exists('nobody')", uniqueUsernames.exists('nobody'))
-      log('count()', uniqueUsernames.count())
+      const dateCalculator = new DateCalculator('2023-01-01')
+      dateCalculator.addDays(5)
+      log('after addDays(5)', dateCalculator.getResult())
+      dateCalculator.subtractDays(3)
+      log('after subtractDays(3)', dateCalculator.getResult())
 
       document.getElementById('output').textContent = lines.join('\n')
     </script>
