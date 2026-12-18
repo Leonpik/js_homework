@@ -1,44 +1,27 @@
-function sumArray(numbers) {
-  return numbers.reduce((sum, number) => sum + number, 0)
+console.log('JavaScript homework example file')
+
+function createDomElement(tagName, textContent, container) {
+  const element = document.createElement(tagName)
+  element.textContent = textContent
+  container.appendChild(element)
+  return element
 }
 
-function doubleArrayElements(numbers) {
-  return numbers.map((number) => number * 2)
+function setUserInfoCookie(key, value) {
+  const encodedValue = encodeURIComponent(value)
+  document.cookie = `userInfo=${key}=${encodedValue}; max-age=10; path=/`
+  console.log(`Cookie userInfo saved: ${key}=${encodedValue}`)
 }
 
-class SkillsManager {
-  constructor() {
-    this.skills = []
-  }
-
-  addSkill(skill) {
-    if (typeof skill !== 'string' || skill.length < 2) {
-      return null
-    }
-
-    this.skills.push(skill)
-    return skill
-  }
-
-  getAllSkills() {
-    return this.skills
-  }
+function saveUserInfo(key, value) {
+  sessionStorage.setItem(key, value)
+  console.log(`Saved ${key}: ${value}`)
 }
 
-function DateCalculator(initialDate) {
-  const date = new Date(initialDate)
-
-  this.addDays = function (days) {
-    date.setUTCDate(date.getUTCDate() + days)
-  }
-
-  this.subtractDays = function (days) {
-    date.setUTCDate(date.getUTCDate() - days)
-  }
-
-  this.getResult = function () {
-    return date.toISOString().slice(0, 10)
-  }
+function getUserInfo(key) {
+  const value = sessionStorage.getItem(key)
+  console.log(`Retrieved ${key}: ${value}`)
+  return value
 }
 
-export { doubleArrayElements, sumArray, SkillsManager, DateCalculator }
+export { createDomElement, setUserInfoCookie, saveUserInfo, getUserInfo }

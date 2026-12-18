@@ -11,51 +11,36 @@
         margin: 2rem auto;
         padding: 0 1rem;
       }
-      pre {
+      #container {
         background: #f3f3f3;
         padding: 1rem;
         border-radius: 8px;
-        overflow-x: auto;
       }
     </style>
   </head>
   <body>
     <h1>JavaScript homework</h1>
-    <pre id="output"></pre>
+    <p>Відкрийте консоль (F12) і вкладку Application, щоб побачити cookie та sessionStorage.</p>
+    <div id="container"></div>
 
     <script type="module">
       import {
-        sumArray,
-        doubleArrayElements,
-        SkillsManager,
-        DateCalculator,
+        createDomElement,
+        setUserInfoCookie,
+        saveUserInfo,
+        getUserInfo,
       } from './main.js'
 
-      const lines = []
-      const log = (label, value) => {
-        const text = Array.isArray(value) ? JSON.stringify(value) : value
-        lines.push(`${label} -> ${text}`)
-        console.log(label, value)
-      }
+      const container = document.getElementById('container')
 
-      const exampleArray = [1, 2, 3, 4, 5]
-      log('sumArray', sumArray(exampleArray))
-      log('doubleArrayElements', doubleArrayElements(exampleArray))
+      createDomElement('p', 'This paragraph has been added to the specified container.', container)
 
-      const skillsManager = new SkillsManager()
-      log("addSkill('JavaScript')", skillsManager.addSkill('JavaScript'))
-      log("addSkill('CSS')", skillsManager.addSkill('CSS'))
-      log("addSkill('C')", skillsManager.addSkill('C'))
-      log('addSkill(42)', skillsManager.addSkill(42))
-      log('getAllSkills', skillsManager.getAllSkills())
+      setUserInfoCookie('language', 'en')
+      createDomElement('p', `document.cookie: ${document.cookie}`, container)
 
-      const dateCalculator = new DateCalculator('2023-01-01')
-      dateCalculator.addDays(5)
-      log('after addDays(5)', dateCalculator.getResult())
-      dateCalculator.subtractDays(3)
-      log('after subtractDays(3)', dateCalculator.getResult())
-
-      document.getElementById('output').textContent = lines.join('\n')
+      saveUserInfo('username', 'JohnDoe')
+      const username = getUserInfo('username')
+      createDomElement('p', `sessionStorage username: ${username}`, container)
     </script>
   </body>
 </html>
